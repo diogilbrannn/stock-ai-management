@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kelola Supplier — Stock AI Management</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/tokens.css" />
+  <link rel="stylesheet" href="css/components.css" />
+  <link rel="stylesheet" href="css/layout.css" />
+</head>
+<body>
+  <div class="app-layout">
+    <div id="sidebar-backdrop" class="sidebar-backdrop"></div>
+    <aside id="app-sidebar" class="sidebar" aria-label="Menu samping"></aside>
+
+    <div class="main-wrapper">
+      <header id="app-topbar" class="topbar"></header>
+
+      <main class="page-content">
+        <div class="page-header">
+          <h1 class="page-title">Kelola Supplier</h1>
+          <p class="page-subtitle">Kelola pemasok, kontak, dan lead time</p>
+        </div>
+
+        <div class="toolbar-row">
+          <search>
+            <div class="search-bar">
+              <label for="supplier-search" class="visually-hidden">Cari supplier</label>
+              <input
+                type="search"
+                id="supplier-search"
+                class="input-control"
+                placeholder="Cari supplier"
+                spellcheck="false"
+              />
+            </div>
+          </search>
+          <button type="button" id="add-supplier-btn" class="btn btn-primary">+ Tambah supplier</button>
+        </div>
+
+        <section class="card" aria-label="Daftar supplier">
+          <div id="suppliers-table-container"></div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <dialog id="supplier-dialog" class="modal-dialog" closedby="any" aria-labelledby="supplier-dialog-title">
+    <div class="modal-header">
+      <h1 class="modal-title" id="supplier-dialog-title">Tambah Supplier</h1>
+      <button type="button" class="modal-close" id="supplier-dialog-close" aria-label="Tutup form supplier">×</button>
+    </div>
+    <form id="supplier-form">
+      <div class="modal-body">
+        <div id="supplier-form-error" class="auth-alert hidden" role="alert"></div>
+
+        <div class="form-group">
+          <label class="form-label" for="sup-nama">Nama supplier</label>
+          <input class="input-control" id="sup-nama" name="nama" type="text" placeholder="Contoh: CV Berkah" required />
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="sup-telepon">Nomor telepon</label>
+          <input class="input-control" id="sup-telepon" name="telepon" type="tel" placeholder="Contoh: 0812-3456-7890" required />
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="sup-lead-time">Lead time (hari)</label>
+          <input class="input-control" id="sup-lead-time" name="lead_time_hari" type="number" min="1" step="1" required />
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" id="supplier-dialog-cancel">Batal</button>
+        <button type="submit" class="btn btn-primary" id="supplier-form-submit">Simpan</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="js/env.js"></script>
+  <script src="js/previewData.js"></script>
+  <script src="js/config.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/pages/suppliers.js"></script>
+</body>
+</html>

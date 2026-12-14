@@ -1,0 +1,18 @@
+[Unit]
+Description=Stock AI Management Backend API (Express.js)
+After=network.target
+
+[Service]
+Type=simple
+User=ubuntu
+WorkingDirectory=/var/www/stock-ai-management/backend
+Environment=NODE_ENV=production
+Environment=PORT=3000
+Environment=HOST=127.0.0.1
+Environment=CORS_ORIGIN=http://YOUR_EC2_PUBLIC_IP
+ExecStart=/usr/bin/node src/server.js
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

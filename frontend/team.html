@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Profil Anggota Kelompok — Stock AI Management</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/tokens.css" />
+  <link rel="stylesheet" href="css/components.css" />
+  <link rel="stylesheet" href="css/layout.css" />
+</head>
+<body>
+  <div class="app-layout">
+    <div id="sidebar-backdrop" class="sidebar-backdrop"></div>
+    <aside id="app-sidebar" class="sidebar" aria-label="Menu samping"></aside>
+
+    <div class="main-wrapper">
+      <header id="app-topbar" class="topbar"></header>
+
+      <main class="page-content">
+        <div class="page-header">
+          <h1 class="page-title">Profil Anggota Kelompok</h1>
+          <p class="page-subtitle">Tim pengembang aplikasi Stock AI Management — Komputasi Awan dan Terdistribusi</p>
+        </div>
+
+        <section class="card team-intro-card" aria-label="Informasi kelompok">
+          <div>
+            <h2 class="card-title">Kelompok Mantappu</h2>
+            <p class="page-subtitle">Program Studi S1 Teknik Informatika, Universitas Telkom</p>
+          </div>
+          <span class="team-group-badge">4 Anggota Kelompok</span>
+        </section>
+
+        <section id="team-grid" class="team-grid" aria-label="Daftar anggota kelompok"></section>
+      </main>
+    </div>
+  </div>
+
+  <script src="js/env.js"></script>
+  <script src="js/previewData.js"></script>
+  <script src="js/config.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/pages/team.js"></script>
+</body>
+</html>

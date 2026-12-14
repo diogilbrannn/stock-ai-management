@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Transaksi Stok — Stock AI Management</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/tokens.css" />
+  <link rel="stylesheet" href="css/components.css" />
+  <link rel="stylesheet" href="css/layout.css" />
+</head>
+<body>
+  <div class="app-layout">
+    <div id="sidebar-backdrop" class="sidebar-backdrop"></div>
+    <aside id="app-sidebar" class="sidebar" aria-label="Menu samping"></aside>
+
+    <div class="main-wrapper">
+      <header id="app-topbar" class="topbar"></header>
+
+      <main class="page-content">
+        <div class="page-header">
+          <h1 class="page-title">Transaksi Stok</h1>
+          <p class="page-subtitle">Catat barang masuk (IN) dan keluar (OUT)</p>
+        </div>
+
+        <section class="card" aria-labelledby="trx-form-heading">
+          <h2 class="visually-hidden" id="trx-form-heading">Form pencatatan transaksi stok</h2>
+          <div id="trx-form-error" class="auth-alert hidden" role="alert"></div>
+
+          <form id="trx-create-form">
+            <div class="trx-form-grid">
+              <div class="form-group trx-product-span">
+                <label class="form-label" for="trx-product">Pilih produk</label>
+                <select class="select-control" id="trx-product" name="product_id" required></select>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="trx-jenis">Jenis transaksi</label>
+                <select class="select-control" id="trx-jenis" name="jenis" required>
+                  <option value="OUT">OUT (Barang Keluar)</option>
+                  <option value="IN">IN (Barang Masuk)</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="trx-jumlah">Jumlah</label>
+                <input class="input-control" id="trx-jumlah" name="jumlah" type="number" min="1" step="1" placeholder="1" required />
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="trx-tanggal">Tanggal</label>
+                <input class="input-control" id="trx-tanggal" name="tanggal" type="date" required />
+              </div>
+            </div>
+
+            <div class="trx-submit-row">
+              <button type="submit" id="trx-submit-btn" class="btn btn-primary">Simpan transaksi</button>
+            </div>
+          </form>
+        </section>
+
+        <section class="card" aria-labelledby="trx-history-heading">
+          <div class="card-header-row">
+            <h2 class="card-title" id="trx-history-heading">Riwayat transaksi</h2>
+          </div>
+          <div id="trx-table-container"></div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <dialog id="trx-edit-dialog" class="modal-dialog" closedby="any" aria-labelledby="trx-edit-title">
+    <div class="modal-header">
+      <h1 class="modal-title" id="trx-edit-title">Edit Transaksi Stok</h1>
+      <button type="button" class="modal-close" id="trx-edit-close" aria-label="Tutup form edit transaksi">×</button>
+    </div>
+    <form id="trx-edit-form">
+      <div class="modal-body">
+        <div id="trx-edit-error" class="auth-alert hidden" role="alert"></div>
+
+        <div class="form-group">
+          <label class="form-label" for="edit-trx-product">Produk</label>
+          <select class="select-control" id="edit-trx-product" name="product_id" required></select>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="edit-trx-jenis">Jenis transaksi</label>
+          <select class="select-control" id="edit-trx-jenis" name="jenis" required>
+            <option value="IN">IN (Barang Masuk)</option>
+            <option value="OUT">OUT (Barang Keluar)</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="edit-trx-jumlah">Jumlah</label>
+          <input class="input-control" id="edit-trx-jumlah" name="jumlah" type="number" min="1" step="1" required />
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="edit-trx-tanggal">Tanggal</label>
+          <input class="input-control" id="edit-trx-tanggal" name="tanggal" type="date" required />
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" id="trx-edit-cancel">Batal</button>
+        <button type="submit" class="btn btn-primary" id="trx-edit-submit">Simpan perubahan</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="js/env.js"></script>
+  <script src="js/previewData.js"></script>
+  <script src="js/config.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/pages/transactions.js"></script>
+</body>
+</html>

@@ -1,0 +1,28 @@
+# Dependensi
+node_modules/
+backend/node_modules/
+
+# Environment & platform
+.env
+.env.*
+!.env.example
+.vercel/
+.vercel
+
+# Kredensial AWS & kunci privat
+*.pem
+*.ppk
+*.key
+.aws/
+*aws-credentials*
+*credentials*.csv
+
+# Dokumen tugas dengan data pribadi / tanda tangan
+references/
+*.pdf
+
+# Sistem & build artifacts
+.DS_Store
+*.log
+*.zip
+tmp/

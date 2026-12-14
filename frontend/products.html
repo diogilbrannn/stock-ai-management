@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kelola Produk — Stock AI Management</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/tokens.css" />
+  <link rel="stylesheet" href="css/components.css" />
+  <link rel="stylesheet" href="css/layout.css" />
+</head>
+<body>
+  <div class="app-layout">
+    <div id="sidebar-backdrop" class="sidebar-backdrop"></div>
+    <aside id="app-sidebar" class="sidebar" aria-label="Menu samping"></aside>
+
+    <div class="main-wrapper">
+      <header id="app-topbar" class="topbar"></header>
+
+      <main class="page-content">
+        <div class="page-header">
+          <h1 class="page-title">Kelola Produk</h1>
+          <p class="page-subtitle">Pantau stok dan kelola katalog produk</p>
+        </div>
+
+        <div class="toolbar-row">
+          <search>
+            <div class="search-bar">
+              <label for="product-search" class="visually-hidden">Cari produk atau SKU</label>
+              <input
+                type="search"
+                id="product-search"
+                class="input-control"
+                placeholder="Cari produk / SKU"
+                spellcheck="false"
+              />
+            </div>
+          </search>
+          <button type="button" id="add-product-btn" class="btn btn-primary">+ Tambah produk</button>
+        </div>
+
+        <section class="card" aria-label="Daftar produk">
+          <div id="products-table-container"></div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <dialog id="product-dialog" class="modal-dialog" closedby="any" aria-labelledby="product-dialog-title">
+    <div class="modal-header">
+      <h1 class="modal-title" id="product-dialog-title">Tambah Produk</h1>
+      <button type="button" class="modal-close" id="product-dialog-close" aria-label="Tutup form produk">×</button>
+    </div>
+    <form id="product-form">
+      <div class="modal-body">
+        <div id="product-form-error" class="auth-alert hidden" role="alert"></div>
+
+        <div class="form-group">
+          <label class="form-label" for="prod-nama">Nama produk</label>
+          <input class="input-control" id="prod-nama" name="nama" type="text" placeholder="Contoh: Beras 5 kg" required />
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="prod-sku">SKU</label>
+          <input class="input-control" id="prod-sku" name="sku" type="text" spellcheck="false" placeholder="Contoh: BRS-5KG" required />
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="prod-supplier">Supplier</label>
+          <select class="select-control" id="prod-supplier" name="supplier_id" required></select>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="prod-stok-awal">Stok awal</label>
+          <input class="input-control" id="prod-stok-awal" name="stok_awal" type="number" min="0" step="1" required />
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="prod-stok-min">Stok minimum</label>
+          <input class="input-control" id="prod-stok-min" name="stok_minimum" type="number" min="0" step="1" required />
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" id="product-dialog-cancel">Batal</button>
+        <button type="submit" class="btn btn-primary" id="product-form-submit">Simpan</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="js/env.js"></script>
+  <script src="js/previewData.js"></script>
+  <script src="js/config.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/pages/products.js"></script>
+</body>
+</html>

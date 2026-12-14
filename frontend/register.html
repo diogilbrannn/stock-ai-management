@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Daftar Akun — Stock AI Management</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/tokens.css" />
+  <link rel="stylesheet" href="css/components.css" />
+  <link rel="stylesheet" href="css/layout.css" />
+</head>
+<body class="auth-page">
+  <main class="auth-shell">
+    <section class="auth-brand-panel" aria-label="Informasi aplikasi">
+      <div class="brand-lockup">
+        <div class="brand-icon" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+            <rect x="4" y="12" width="4" height="8" rx="1" fill="#FFFFFF" />
+            <rect x="10" y="7" width="4" height="13" rx="1" fill="#FFFFFF" />
+            <rect x="16" y="4" width="4" height="16" rx="1" fill="#FFFFFF" />
+          </svg>
+        </div>
+        <div class="brand-name">Stock AI Management</div>
+      </div>
+
+      <div>
+        <h1 class="auth-hero-title">Persediaan lebih terkendali.</h1>
+        <p class="auth-hero-desc">
+          Kelola produk, pemasok, dan transaksi stok dalam satu dashboard.
+        </p>
+      </div>
+
+      <div class="auth-stats-grid" aria-label="Ilustrasi ringkasan stok">
+        <div class="auth-stat-card">
+          <div class="auth-stat-value">24</div>
+          <div class="auth-stat-label">Produk</div>
+        </div>
+        <div class="auth-stat-card">
+          <div class="auth-stat-value">4</div>
+          <div class="auth-stat-label">Stok menipis</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="auth-form-panel" aria-labelledby="register-heading">
+      <header class="auth-form-header">
+        <h1 id="register-heading">Daftar akun</h1>
+        <p>Mulai mengelola persediaan toko.</p>
+      </header>
+
+      <div id="auth-preview-slot" class="hidden" style="margin-bottom: 16px;"></div>
+      <div id="register-error" class="auth-alert hidden" role="alert"></div>
+
+      <form id="register-form" class="auth-form" novalidate>
+        <div class="form-group">
+          <label class="form-label" for="reg-nama">Nama lengkap</label>
+          <input
+            class="input-control"
+            id="reg-nama"
+            name="nama"
+            type="text"
+            autocomplete="name"
+            enterkeyhint="next"
+            placeholder="Nama pengguna"
+            required
+          />
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="reg-email">Email</label>
+          <input
+            class="input-control"
+            id="reg-email"
+            name="email"
+            type="email"
+            autocomplete="username"
+            spellcheck="false"
+            enterkeyhint="next"
+            placeholder="nama@email.com"
+            required
+          />
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="reg-password">Password</label>
+          <div class="password-wrap">
+            <input
+              class="input-control"
+              id="reg-password"
+              name="password"
+              type="password"
+              autocomplete="new-password"
+              minlength="8"
+              enterkeyhint="done"
+              placeholder="Minimal 8 karakter"
+              aria-describedby="reg-password-hint"
+              required
+            />
+            <button
+              type="button"
+              class="password-toggle"
+              id="toggle-reg-password"
+              aria-pressed="false"
+              aria-label="Tampilkan atau sembunyikan password"
+            >
+              Lihat
+            </button>
+          </div>
+          <span class="field-hint" id="reg-password-hint">
+            Minimal 8 karakter. Akun baru otomatis terdaftar sebagai Pemilik Toko.
+          </span>
+        </div>
+
+        <button type="submit" id="register-submit" class="btn btn-primary btn-block">Daftar</button>
+      </form>
+
+      <p class="auth-footer-link">
+        Sudah punya akun? <a id="go-login-link" href="login.html">Masuk</a>
+      </p>
+
+      <p class="auth-footer-link" style="margin-top: 8px;">
+        <a id="go-team-link" href="team.html">Profil Tim — Kelompok Mantappu</a>
+      </p>
+    </section>
+  </main>
+
+  <script src="js/env.js"></script>
+  <script src="js/previewData.js"></script>
+  <script src="js/config.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/pages/register.js"></script>
+</body>
+</html>

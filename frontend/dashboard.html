@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard — Stock AI Management</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/tokens.css" />
+  <link rel="stylesheet" href="css/components.css" />
+  <link rel="stylesheet" href="css/layout.css" />
+</head>
+<body>
+  <div class="app-layout">
+    <div id="sidebar-backdrop" class="sidebar-backdrop"></div>
+    <aside id="app-sidebar" class="sidebar" aria-label="Menu samping"></aside>
+
+    <div class="main-wrapper">
+      <header id="app-topbar" class="topbar"></header>
+
+      <main class="page-content">
+        <div class="page-header">
+          <h1 class="page-title">Dashboard</h1>
+          <p class="page-subtitle">Ringkasan persediaan dan aktivitas toko</p>
+        </div>
+
+        <section class="kpi-grid" aria-label="Ringkasan statistik">
+          <article class="kpi-card">
+            <div class="kpi-label">Produk / SKU</div>
+            <div class="kpi-value" id="kpi-total-produk">-</div>
+          </article>
+          <article class="kpi-card">
+            <div class="kpi-label">Stok menipis</div>
+            <div class="kpi-value kpi-value--warning" id="kpi-stok-menipis">-</div>
+          </article>
+          <article class="kpi-card">
+            <div class="kpi-label">Transaksi</div>
+            <div class="kpi-value kpi-value--teal" id="kpi-total-transaksi">-</div>
+          </article>
+        </section>
+
+        <section class="card" aria-labelledby="attention-title">
+          <div class="card-header-row">
+            <h2 class="card-title" id="attention-title">Produk perlu perhatian</h2>
+            <a href="recommendations.html" class="card-link">Lihat Restock AI &gt;</a>
+          </div>
+
+          <div id="attention-container"></div>
+
+          <p class="table-footnote">Ringkasan dihitung dari transaksi IN/OUT.</p>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script src="js/env.js"></script>
+  <script src="js/previewData.js"></script>
+  <script src="js/config.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/pages/dashboard.js"></script>
+</body>
+</html>
