@@ -1,6 +1,7 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
 const { createStore } = require('../src/data/store');
+const { loadConfig } = require('../src/config');
 const { isValidIsoDate, isFutureDate, isWithinLastNDays } = require('../src/utils/dateUtils');
 const { calculateCurrentStock, validateStockHistory } = require('../src/services/inventoryService');
 const {
@@ -67,4 +68,32 @@ test('Stock status rules handle Habis, Menipis, Perlu Restock, Aman consistently
   assert.equal(determineStockStatus(12, 10, 22), 'Perlu Restock');
   assert.equal(determineStockStatus(22, 10, 22), 'Perlu Restock');
   assert.equal(determineStockStatus(23, 10, 22), 'Aman');
+});
+
+test('Backend config loader validates environment variables and supports overrides', () => {
+  const defaultCfg = loadConfig({});
+  assert.equal(defaultCfg.nodeEnv, 'development');
+  assert.equal(defaultCfg.port, 3000);
+  assert.deepEqual(defaultCfg.corsOrigins, ['http://localhost:8080', 'http://127.0.0.1:8080']);
+
+  const customCfg = loadConfig({
+    NODE_ENV: 'production',
+    PORT: '4100',
+    FRONTEND_ORIGIN: 'https://stock-ai-management.vercel.app, http://localhost:8085',
+    TOKEN_TTL_MS: '120000',
+    JSON_BODY_LIMIT: '256kb'
+  });
+  assert.equal(customCfg.nodeEnv, 'production');
+  assert.equal(customCfg.port, 4100);
+  assert.deepEqual(customCfg.corsOrigins, [
+    'https://stock-ai-management.vercel.app',
+    'http://localhost:8085'
+  ]);
+  assert.equal(customCfg.tokenTtlMs, 120000);
+  assert.equal(customCfg.jsonBodyLimit, '256kb');
+
+  assert.throws(() => loadConfig({ PORT: 'abc' }), /PORT/);
+  assert.throws(() => loadConfig({ PORT: '70000' }), /PORT/);
+  assert.throws(() => loadConfig({ NODE_ENV: 'invalid_env' }), /NODE_ENV/);
+  assert.throws(() => loadConfig({ TOKEN_TTL_MS: '1000' }), /TOKEN_TTL_MS/);
 });

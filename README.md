@@ -58,6 +58,8 @@ stock-ai-management/
 │       ├── unit.test.js
 │       └── api.test.js
 ├── frontend/
+│   ├── package.json                   # Manifest npm frontend (stock-ai-management-frontend)
+│   ├── package-lock.json              # Lockfile frontend untuk npm ci
 │   ├── server.js                      # Static HTTP server lokal (port 8080)
 │   ├── index.html
 │   ├── login.html
@@ -69,6 +71,10 @@ stock-ai-management/
 │   ├── recommendations.html
 │   ├── team.html                      # Halaman Profil Anggota Kelompok (publik & terautentikasi)
 │   ├── vercel.json                    # Konfigurasi static hosting Vercel Hobby Plan
+│   ├── scripts/
+│   │   └── generate-env.js            # Generator opsional konfigurasi publik frontend (env.js)
+│   ├── tests/
+│   │   └── check.js                   # Pengujian link, config mode, & kesiapan statis
 │   ├── css/
 │   │   ├── tokens.css
 │   │   ├── components.css
@@ -92,6 +98,7 @@ stock-ai-management/
 │   ├── api-documentation.md
 │   ├── deployment-guide.md
 │   ├── vercel-deployment-guide.md     # Panduan deployment PaaS Vercel (Tugas 12)
+│   ├── tugas13-twelve-factor.md       # Implementasi Twelve-Factor App (Tugas 13)
 │   └── testing-report.md
 ├── .env.example
 └── .gitignore
@@ -101,15 +108,22 @@ stock-ai-management/
 
 ## Prasyarat & Instalasi
 
-- **Node.js** versi 18 atau lebih baru (disarankan v20+ LTS).
-- **npm** (terpasang bersama Node.js).
+- **Node.js** versi `>= 18.0.0` (disarankan v20+ LTS; teruji di v24.22.1).
+- **npm** versi `>= 9.0.0` (teruji di 11.19.1).
 
-1. Masuk ke folder `backend` dan pasang dependensi:
+1. Pasang dependensi backend dan frontend secara deterministik menggunakan `npm ci`:
    ```bash
    cd backend
-   npm install
+   npm ci
+
+   cd ../frontend
+   npm ci
    ```
-2. (Opsional) Salin `.env.example` menjadi `.env` di folder `backend/` bila ingin menyesuaikan port atau `CORS_ORIGIN`.
+2. Salin `.env.example` menjadi `.env` di root repository (atau di dalam `backend/` / `frontend/`) apabila ingin menyesuaikan port, `NODE_ENV`, `CORS_ORIGIN`, atau `PUBLIC_API_BASE_URL`:
+   ```bash
+   cp .env.example .env
+   ```
+   > **Catatan Aset Eksternal:** Frontend memuat font **Lato** (`400`, `700`) dari Google Fonts CDN dengan fallback CSS lokal `'Lato', Arial, sans-serif`.
 
 ---
 
@@ -120,13 +134,14 @@ Jalankan **Backend** dan **Frontend** pada dua terminal terpisah:
 ### Terminal 1 — Backend REST API (Port `3000`)
 ```bash
 cd backend
-npm start
+npm start        # atau: npm run dev (watch mode)
 ```
 Backend berjalan di `http://localhost:3000`. Health check: `GET http://localhost:3000/api/health`.
 
 ### Terminal 2 — Static Frontend (Port `8080`)
 ```bash
-node frontend/server.js
+cd frontend
+npm start        # atau: npm run dev (watch mode)
 ```
 Buka browser dan akses `http://localhost:8080`.
 
@@ -144,9 +159,16 @@ Buka browser dan akses `http://localhost:8080`.
 ## Pengujian Otomatis
 
 ```bash
+# Pengujian unit & integrasi HTTP API backend
 cd backend
 npm test
+
+# Pengujian validasi link, mode konfigurasi, dan kesiapan statis frontend
+cd ../frontend
+npm test
 ```
+
+Untuk detail implementasi tiga prinsip Twelve-Factor App (Codebase, Dependencies, Development Configuration), lihat [docs/tugas13-twelve-factor.md](file:///Users/diogilbran/stock-ai-management/docs/tugas13-twelve-factor.md).
 
 ---
 

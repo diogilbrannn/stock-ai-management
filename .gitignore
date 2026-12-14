@@ -1,11 +1,15 @@
 # Dependensi
 node_modules/
 backend/node_modules/
+frontend/node_modules/
 
-# Environment & platform
+# Environment & rahasia lokal
 .env
+backend/.env
+frontend/.env
 .env.*
 !.env.example
+*.local
 .vercel/
 .vercel
 
@@ -17,9 +21,10 @@ backend/node_modules/
 *aws-credentials*
 *credentials*.csv
 
-# Dokumen tugas dengan data pribadi / tanda tangan
+# Dokumen tugas dengan data pribadi / tanda tangan & ekstraksi arsip Tugas 12
 references/
 *.pdf
+stock-ai-management-tugas12-final/
 
 # Sistem & build artifacts
 .DS_Store

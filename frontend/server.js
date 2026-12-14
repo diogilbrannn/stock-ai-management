@@ -1,10 +1,37 @@
 const http = require('node:http');
 const fs = require('node:fs');
 const path = require('node:path');
+const {
+  loadEnvFile,
+  buildPublicAppConfig,
+  renderEnvJs
+} = require('./scripts/generate-env');
 
-const PORT = Number(process.env.FRONTEND_PORT || process.env.PORT) || 8080;
-const HOST = process.env.FRONTEND_HOST || '0.0.0.0';
 const ROOT = path.resolve(__dirname);
+
+loadEnvFile(path.join(ROOT, '.env'), process.env);
+loadEnvFile(path.resolve(ROOT, '..', '.env'), process.env);
+
+const rawPort = process.env.FRONTEND_PORT || process.env.PORT || '8080';
+const PORT = Number(rawPort);
+if (!Number.isInteger(PORT) || PORT < 1 || PORT > 65535) {
+  throw new Error(`Konfigurasi FRONTEND_PORT tidak valid ("${rawPort}"). Harus bilangan bulat 1–65535.`);
+}
+
+const HOST = String(process.env.FRONTEND_HOST || '0.0.0.0').trim();
+if (!HOST) {
+  throw new Error('Konfigurasi FRONTEND_HOST tidak boleh kosong.');
+}
+
+const hasRuntimeApiOverride =
+  process.env.PUBLIC_API_BASE_URL !== undefined ||
+  process.env.API_BASE_URL !== undefined ||
+  process.env.PUBLIC_ENABLE_STATIC_PREVIEW !== undefined ||
+  process.env.PUBLIC_APP_ENV !== undefined;
+
+const runtimeEnvJs = hasRuntimeApiOverride
+  ? renderEnvJs(buildPublicAppConfig(process.env))
+  : null;
 
 const MIME_TYPES = {
   '.html': 'text/html; charset=utf-8',
@@ -20,6 +47,17 @@ const MIME_TYPES = {
 
 const server = http.createServer((req, res) => {
   const urlPath = (req.url || '/').split('?')[0];
+
+  if (runtimeEnvJs && urlPath === '/js/env.js') {
+    res.writeHead(200, {
+      'Content-Type': 'application/javascript; charset=utf-8',
+      'X-Content-Type-Options': 'nosniff',
+      'Cache-Control': 'no-store'
+    });
+    res.end(runtimeEnvJs);
+    return;
+  }
+
   let relativePath = urlPath === '/' ? 'index.html' : urlPath.replace(/^\/+/, '');
   if (!path.extname(relativePath) && !relativePath.endsWith('/')) {
     const htmlCandidate = path.resolve(ROOT, `${relativePath}.html`);
@@ -52,5 +90,6 @@ const server = http.createServer((req, res) => {
 });
 
 server.listen(PORT, HOST, () => {
-  console.log(`Stock AI Management Frontend running on http://localhost:${PORT}`);
+  const modeLabel = hasRuntimeApiOverride ? 'configured-env' : 'default';
+  console.log(`Stock AI Management Frontend (${modeLabel}) running on http://localhost:${PORT}`);
 });

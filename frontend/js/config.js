@@ -20,7 +20,7 @@
     mode = 'local';
     if (configuredUrl) {
       apiBaseUrl = configuredUrl;
-    } else if (port === '8080') {
+    } else if (port) {
       apiBaseUrl = `${protocol}//${hostname}:3000/api`;
     } else {
       apiBaseUrl = '/api';
@@ -49,6 +49,7 @@
     MODE: mode,
     IS_PREVIEW: mode === 'preview',
     IS_LOCAL: mode === 'local',
+    APP_ENV: appCfg.APP_ENV || (mode === 'local' ? 'development' : 'static'),
     PRESERVE_PREVIEW_QUERY: forcePreview,
     API_BASE_URL: apiBaseUrl.replace(/\/+$/, ''),
     resolveHref
